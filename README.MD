@@ -1,88 +1,88 @@
-# Серверные приложения на FastAPI
+п»ї# РЎРµСЂРІРµСЂРЅС‹Рµ РїСЂРёР»РѕР¶РµРЅРёСЏ РЅР° FastAPI
 
-## Установка
+## РЈСЃС‚Р°РЅРѕРІРєР°
 
-1. Клонируйте репозиторий
-2. Установите зависимости:
+1. РљР»РѕРЅРёСЂСѓР№С‚Рµ СЂРµРїРѕР·РёС‚РѕСЂРёР№
+2. РЈСЃС‚Р°РЅРѕРІРёС‚Рµ Р·Р°РІРёСЃРёРјРѕСЃС‚Рё:
 	``` pip install -r requirements.txt ```
 
-## Запуск
+## Р—Р°РїСѓСЃРє
 
-Каждое приложение запускается из своей папки
+РљР°Р¶РґРѕРµ РїСЂРёР»РѕР¶РµРЅРёРµ Р·Р°РїСѓСЃРєР°РµС‚СЃСЏ РёР· СЃРІРѕРµР№ РїР°РїРєРё
 ``` uvicorn main:app --reload --port 8000 ```
 
-## Тесты
+## РўРµСЃС‚С‹
 
-### Задание 6.1
+### Р—Р°РґР°РЅРёРµ 6.1
 
-Правильные данные
+РџСЂР°РІРёР»СЊРЅС‹Рµ РґР°РЅРЅС‹Рµ
 ``` curl -u admin:secret123 http://localhost:8000/secret ```
 
-Неправильные данные
+РќРµРїСЂР°РІРёР»СЊРЅС‹Рµ РґР°РЅРЅС‹Рµ
 ``` curl -u admin:wrongpass http://localhost:8000/secret ```
 
-### Задание 6.2
+### Р—Р°РґР°РЅРёРµ 6.2
 
-Регистрация
+Р РµРіРёСЃС‚СЂР°С†РёСЏ
 ```
   curl -X POST http://localhost:8000/register \
   -H "Content-Type: application/json" \
   -d '{"username": "alice", "password": "qwerty123"}'
 ```
 
-Логин
+Р›РѕРіРёРЅ
 ``` curl -u alice:qwerty123 http://localhost:8000/login ```
 
-### Задание 6.3
+### Р—Р°РґР°РЅРёРµ 6.3
 
-Создайте свой .env
+РЎРѕР·РґР°Р№С‚Рµ СЃРІРѕР№ .env
 ```
 MODE=DEV
 DOCS_USER=user
 DOCS_PASSWORD=123
 ```
 
-DEV режим - доступ к документации с паролем
+DEV СЂРµР¶РёРј - РґРѕСЃС‚СѓРї Рє РґРѕРєСѓРјРµРЅС‚Р°С†РёРё СЃ РїР°СЂРѕР»РµРј
 ``` curl -u admin:secret123 http://localhost:8000/docs ```
 
-PROD режим - измените MODE=PROD в .env и перезапустите
+PROD СЂРµР¶РёРј - РёР·РјРµРЅРёС‚Рµ MODE=PROD РІ .env Рё РїРµСЂРµР·Р°РїСѓСЃС‚РёС‚Рµ
 ``` curl http://localhost:8000/docs ```
 
-### Задание 6.4
+### Р—Р°РґР°РЅРёРµ 6.4
 
-Регистрация
+Р РµРіРёСЃС‚СЂР°С†РёСЏ
 ```
 curl -X POST http://localhost:8000/register \
   -H "Content-Type: application/json" \
   -d '{"username": "alice", "password": "qwerty123"}'
 ```
 
-Логин (получить токен)
+Р›РѕРіРёРЅ (РїРѕР»СѓС‡РёС‚СЊ С‚РѕРєРµРЅ)
 ```
 curl -X POST http://localhost:8000/login \
   -H "Content-Type: application/json" \
   -d '{"username": "alice", "password": "qwerty123"}'
 ```
 
-Доступ к защищенному ресурсу (подставьте реальный токен)
+Р”РѕСЃС‚СѓРї Рє Р·Р°С‰РёС‰РµРЅРЅРѕРјСѓ СЂРµСЃСѓСЂСЃСѓ (РїРѕРґСЃС‚Р°РІСЊС‚Рµ СЂРµР°Р»СЊРЅС‹Р№ С‚РѕРєРµРЅ)
 ```
 curl -X GET http://localhost:8000/protected_resource \
   -H "Authorization: Bearer <your_token>"
 ```
 
-### Задание 6.5
+### Р—Р°РґР°РЅРёРµ 6.5
 
-Регистрация (1 запрос в минуту)
+Р РµРіРёСЃС‚СЂР°С†РёСЏ (1 Р·Р°РїСЂРѕСЃ РІ РјРёРЅСѓС‚Сѓ)
 ```
 curl -X POST http://localhost:8000/register \
   -H "Content-Type: application/json" \
   -d '{"username": "alice", "password": "qwerty123"}'
 ```
 
-Быстрый повторный запрос вернёт 429 Too Many Requests
+Р‘С‹СЃС‚СЂС‹Р№ РїРѕРІС‚РѕСЂРЅС‹Р№ Р·Р°РїСЂРѕСЃ РІРµСЂРЅС‘С‚ 429 Too Many Requests
 
-Логин (5 запросов в минуту)
-Быстро выполните 5 раз запрос 
+Р›РѕРіРёРЅ (5 Р·Р°РїСЂРѕСЃРѕРІ РІ РјРёРЅСѓС‚Сѓ)
+Р‘С‹СЃС‚СЂРѕ РІС‹РїРѕР»РЅРёС‚Рµ 5 СЂР°Р· Р·Р°РїСЂРѕСЃ 
 
 ```
 curl -X POST http://localhost:8000/login \
@@ -90,11 +90,11 @@ curl -X POST http://localhost:8000/login \
     -d '{"username": "alice", "password": "qwerty123"}'
 ```
 
-6-й запрос вернёт 429
+6-Р№ Р·Р°РїСЂРѕСЃ РІРµСЂРЅС‘С‚ 429
 
-### Задание 7.1
+### Р—Р°РґР°РЅРёРµ 7.1
 
-Создание пользователей с разными ролями
+РЎРѕР·РґР°РЅРёРµ РїРѕР»СЊР·РѕРІР°С‚РµР»РµР№ СЃ СЂР°Р·РЅС‹РјРё СЂРѕР»СЏРјРё
 ```
 curl -X POST http://localhost:8000/register \
   -H "Content-Type: application/json" \
@@ -109,77 +109,77 @@ curl -X POST http://localhost:8000/register \
   -d '{"username": "guest1", "password": "guest123", "role": "guest"}'
 ```
 
-Логин и получение токенов
+Р›РѕРіРёРЅ Рё РїРѕР»СѓС‡РµРЅРёРµ С‚РѕРєРµРЅРѕРІ
 ```
 curl -X POST http://localhost:8000/login \
   -H "Content-Type: application/json" \
   -d '{"username": "admin1", "password": "admin123"}'
 ```
 
-Доступ к admin_resource (только admin)
+Р”РѕСЃС‚СѓРї Рє admin_resource (С‚РѕР»СЊРєРѕ admin)
 ```
 curl -X POST http://localhost:8000/admin_resource \
   -H "Authorization: Bearer <admin_token>"
 ```
 
-Доступ к protected_resource (admin и user)
+Р”РѕСЃС‚СѓРї Рє protected_resource (admin Рё user)
 ```
 curl -X GET http://localhost:8000/protected_resource \
   -H "Authorization: Bearer <user_token>"
 ```
 
-Гость не имеет доступа к protected_resource
+Р“РѕСЃС‚СЊ РЅРµ РёРјРµРµС‚ РґРѕСЃС‚СѓРїР° Рє protected_resource
 ```
 curl -X GET http://localhost:8000/protected_resource \
   -H "Authorization: Bearer <guest_token>"
 ```
 
-Вернёт 403 Forbidden
+Р’РµСЂРЅС‘С‚ 403 Forbidden
 
 
-### Задание 8.1
+### Р—Р°РґР°РЅРёРµ 8.1
 
-Создание таблицы (один раз)
+РЎРѕР·РґР°РЅРёРµ С‚Р°Р±Р»РёС†С‹ (РѕРґРёРЅ СЂР°Р·)
 ``` python create_db.py ```
 
-Регистрация
+Р РµРіРёСЃС‚СЂР°С†РёСЏ
 ```
 curl -X POST http://localhost:8000/register \
   -H "Content-Type: application/json" \
   -d '{"username": "test_user", "password": "12345"}'
 ```
 
-Повторная регистрация (ошибка)
+РџРѕРІС‚РѕСЂРЅР°СЏ СЂРµРіРёСЃС‚СЂР°С†РёСЏ (РѕС€РёР±РєР°)
 ```
 curl -X POST http://localhost:8000/register \
   -H "Content-Type: application/json" \
   -d '{"username": "test_user", "password": "67890"}'
 ```
 
-### Задание 8.2
+### Р—Р°РґР°РЅРёРµ 8.2
 
-Создание таблицы (один раз)
+РЎРѕР·РґР°РЅРёРµ С‚Р°Р±Р»РёС†С‹ (РѕРґРёРЅ СЂР°Р·)
 ``` python create_db.py ```
 
-CREATE - создание Todo
+CREATE - СЃРѕР·РґР°РЅРёРµ Todo
 ```
 curl -X POST http://localhost:8000/todos \
   -H "Content-Type: application/json" \
   -d '{"title": "Buy groceries", "description": "Milk, eggs, bread"}'
 ```
 
-READ - получение Todo по id
+READ - РїРѕР»СѓС‡РµРЅРёРµ Todo РїРѕ id
 ``` curl http://localhost:8000/todos/1 ```
 
-READ ALL - получение всех Todo
+READ ALL - РїРѕР»СѓС‡РµРЅРёРµ РІСЃРµС… Todo
 ``` curl http://localhost:8000/todos ```
 
-UPDATE - обновление Todo
+UPDATE - РѕР±РЅРѕРІР»РµРЅРёРµ Todo
 ```
 curl -X PUT http://localhost:8000/todos/1 \
   -H "Content-Type: application/json" \
   -d '{"title": "Buy groceries", "description": "Milk, eggs, bread, cheese", "completed": true}'
 ```
 
-DELETE - удаление Todo
+DELETE - СѓРґР°Р»РµРЅРёРµ Todo
 ``` curl -X DELETE http://localhost:8000/todos/1 ```
